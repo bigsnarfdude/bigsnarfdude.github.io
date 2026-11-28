@@ -185,10 +185,35 @@ a result can't be trusted.
 
 What nobody can say yet is how long the stopwatch stays in human hands.
 
+## Update, Nov 28: the other RH proof
+
+GRH wasn't the only Riemann claim on November 20. The same day, Ravi Vakil posted Alessandro
+Masullo's *The Music of the Primes*, a 940-page human proof twelve years in the making. It's being
+digested the opposite way. Nobody's shrinking a machine proof here. A Lean hobbyist, Ryan McCorvie,
+organized [a formalization](https://github.com/mccorvie/riemann-masullo) of the human one, "in the
+open by people and their coding agents."
+
+Two things from its status page stand out from the cheap seats:
+
+- **The rail really is crowded.** About 13,200 theorems are stated in Lean, and 293 statements of
+  the manuscript are proved false as printed. Each is kept next to a repaired version. Masullo
+  himself is working with the project on the remaining gaps. Kevin Hartnett put it well: Lean
+  "enables a wide range of non-experts to participate in big-league math." Ordinary people and
+  their agents are auditing a human proof, the same way they're re-checking a machine one.
+- **The checker is all-or-nothing.** The status page says all seven target theorems, RH among
+  them, rest on one open statement. A few more open steps sit off the main line. Counts like "down
+  to 8" measure the work left, not how likely the proof is to be true. As one reply put it: "You
+  just need one broken link to snap the whole chain." The last open statements are exactly where a
+  wrong proof would break.
+
+One more reply under Hartnett's post: "We might be able to use ideas from the proof of RH by
+Claude to fill those gaps. I would ask Claude to have a try." A machine-made proof feeding the
+audit of a human one. The ouroboros is already looking for its next meal.
+
 ---
 
 *Written with Claude. The questions and the arc are mine; much of the wording is Claude's.*
 
-*Sources: Anthropic, "How AI agents shape experts' judgment calls" (Oct 27, 2026); the Wikipedia article as read on Nov 28 and the quotes it cites; line counts for the
+*Sources: the riemann-masullo repository README (status as of Nov 24, read Nov 28) and Kevin Hartnett's post of Nov 27 with its replies; Anthropic, "How AI agents shape experts' judgment calls" (Oct 27, 2026); the Wikipedia article as read on Nov 28 and the quotes it cites; line counts for the
 condensed versions from the pinned commits. Wikipedia gives smaller figures (300,000 and 76,000)
 without saying how it counted.*
