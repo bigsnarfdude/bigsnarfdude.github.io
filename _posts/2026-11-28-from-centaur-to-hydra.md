@@ -210,10 +210,36 @@ One more reply under Hartnett's post: "We might be able to use ideas from the pr
 Claude to fill those gaps. I would ask Claude to have a try." A machine-made proof feeding the
 audit of a human one. The ouroboros is already looking for its next meal.
 
+## Update, Nov 28: someone put a number on the gap
+
+Jared Duker Lichtman, a Stanford number theorist, named the era on Nov 27: "It is certain that RH
+could never have been proven without Claude… On the other hand, I would estimate another 6-12
+months before Claude could've autonomously proven RH itself." He calls that gap Levent's
+"midwifery into the Centaur Era of AI-Human Mathematics." By autonomous he means "end-to-end no
+human intervention."
+
+That's the waterline, given as a time instead of a skill level. On his estimate, the human head was
+worth somewhere between six months and a year of model progress on this problem. Others think
+less. The first reply was "6-12 months? you're not feeling the exponential." So treat it as one
+expert's guess, but it's the first guess I've seen that puts a size on the jockey stage.
+
+Two replies sharpen the rest of this post.
+
+- **The steering can't be checked without the transcript.** One reply claimed Levent had no real
+  input and asked for the full chat history. Lichtman: "A chat history would itself make history."
+  He's right. Whether the human steered, how much, and where, lives in the session log. Without
+  it, "jockey" and "passenger" can't be told apart from the outside, and the argument stays a
+  matter of opinion.
+- **The counterfactual can't be re-run on GRH.** Another reply: "Once a problem is solved, we should
+  assume that next-gen ai will be trained accordingly, so this time scale cannot be verified."
+  That applies to the waterline measure above too. Problems with known proofs leak into training
+  data. A fair measure needs problems the model can't have seen: ones held out, or solved after
+  its training cutoff. Otherwise the waterline measures memory, not ability.
+
 ---
 
 *Written with Claude. The questions and the arc are mine; much of the wording is Claude's.*
 
-*Sources: the riemann-masullo repository README (status as of Nov 24, read Nov 28) and Kevin Hartnett's post of Nov 27 with its replies; Anthropic, "How AI agents shape experts' judgment calls" (Oct 27, 2026); the Wikipedia article as read on Nov 28 and the quotes it cites; line counts for the
+*Sources: Jared Duker Lichtman's posts of Nov 27 with their replies; the riemann-masullo repository README (status as of Nov 24, read Nov 28) and Kevin Hartnett's post of Nov 27 with its replies; Anthropic, "How AI agents shape experts' judgment calls" (Oct 27, 2026); the Wikipedia article as read on Nov 28 and the quotes it cites; line counts for the
 condensed versions from the pinned commits. Wikipedia gives smaller figures (300,000 and 76,000)
 without saying how it counted.*
