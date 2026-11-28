@@ -1,5 +1,5 @@
 ---
-title: "From centaur to hydra"
+title: "From centaur to hydra: the Centaur Era and what comes after"
 date: 2026-11-28
 last_modified_at: 2026-11-28
 categories:
@@ -9,6 +9,8 @@ tags:
   - riemann-hypothesis
   - human-ai-collaboration
 ---
+
+*"Centaur Era" is Jared Duker Lichtman's phrase; see the last update below.*
 
 On November 20, Levent Alpöge released a Lean proof of the Riemann Hypothesis, and of GRH for
 Dirichlet L-functions. It is 175,187 files and 17.4 million lines, built with Claude between
