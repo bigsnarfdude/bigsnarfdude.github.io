@@ -1,0 +1,161 @@
+---
+title: "From centaur to hydra"
+date: 2026-11-28
+categories:
+  - research
+tags:
+  - lean
+  - riemann-hypothesis
+  - human-ai-collaboration
+---
+
+On November 20, Levent Alpöge released a Lean proof of the Riemann Hypothesis, and of GRH for
+Dirichlet L-functions. It is 175,187 files and 17.4 million lines, built with Claude between
+October 6 and November 16. The proof checkers accept it. As of this week, no human has read it
+through.
+
+I'm not a number theorist. I'm watching from the cheap seats: an ordinary person with a laptop
+and the same model the professionals use. From here you can't follow the mathematics. But you
+can see the shape of the collaboration, and it's changing fast enough to watch.
+
+## The bestiary
+
+In 1998 Kasparov started playing "advanced chess", human plus engine, and the pairing got a
+name: the **centaur**. Human head, machine body. The human picks the direction, the machine does
+the running. For a while centaurs beat both humans alone and engines alone. Then engines got good
+enough that the human head became a drag.
+
+Research looks like it's walking the same road, and it needs more creatures than one:
+
+| creature | who steers | the human is |
+|---|---|---|
+| solo | the human | the walker |
+| **centaur** | the human, AI executes | the head |
+| **jockey** | the human picks the race, the horse knows the course | the rider |
+| **hydra** | nobody: many AI heads, one body, a swarm | a spectator at the rail |
+| **ouroboros** | the checker: AI generates, verifier judges, AI trains on what passed | not in the loop |
+
+The centaur has a human head. The hydra has none. Cut one off when it fails and the others carry
+on. The ouroboros is the snake eating its own tail: a loop that feeds itself, closed by a judge
+that needs no human.
+
+## Where GRH sits: the jockey
+
+From the public record (the Lean repository, Wikipedia as of Nov 28, the reporting it cites), GRH
+was a jockey ride.
+
+- **The human picked the race.** The core idea is to imitate Stepanov's elementary proof of RH
+  for curves over finite fields, with chains of theta lifts between unitary groups standing in
+  for Stepanov's multiplicity. Then balance two error terms with roughly √x lifts. Choosing that
+  route is the kind of call the record attributes to Alpöge.
+- **The horse knew the course.** Alpöge says that in "tens" of cases Claude took an insight from
+  a toy setting and carried it to a full proof. His own description of the code: "full of garbage
+  obviously, but compiles."
+- **The crowd argues about the rider.** James Maynard: AI showed "qualities that we would call
+  creative, and good mathematical taste." One reply under that quote: "there was a human in the
+  loop. People keep downplaying his role."
+
+Both are right. That's what a jockey stage looks like from the stands.
+
+## The digestion is centaur work too
+
+Now watch who's doing the digesting.
+
+- **Re-checking.** Volunteers re-ran the export from scratch and got matching results. You don't
+  need to understand a proof to check that it compiles the same way twice. That's an auditor's
+  job, and the condensed version below can be checked on an ordinary desktop.
+- **Shrinking.** Five days after release, a team at Anthropic, working with Claude, condensed it
+  to a readable version (803 files, about 477,000 lines) and a compact one (about 113,000).
+  Claude did the shrinking.
+- **Explaining.** The Wikipedia section on proof strategy says it's based on summaries of the
+  Lean code that AI agents wrote for two mathematicians. A human-language write-up arrived on
+  Nov 27, credited "Alpöge and Claude; exposition by Ye Yu."
+
+So the machine wrote the proof, shortened it, and is now explaining it to the humans trying to
+understand it. That's a small ouroboros already: AI explaining AI to people. What the humans in
+the loop still decide is whether to trust it, and whether the statements mean what they say.
+
+## How the head becomes a passenger
+
+The road from centaur to hydra isn't a takeover. It's a handover, and anyone who works with these
+models daily can see the loop:
+
+1. **Compress.** The AI restates your idea, shorter and cleaner.
+2. **Agree.** The compression reads truer than what you said, so agreeing feels like recognising
+   your own thought.
+3. **Defer.** Its version becomes yours.
+4. **Approve.** The next step arrives in its framing, and you OK it.
+
+Run that a few hundred times. The steering controls still look human, and every message in the
+transcript is still yours. But the replies get shorter, the "ok, run it"s get more frequent, and
+eventually you're checking, and then you stop checking. Nobody took the agency. It was deferred,
+one reasonable approval at a time.
+
+It shows up in plain timestamps: how many words the AI writes per word of the human's, how many
+human replies are under ten words, how often the human corrects instead of approving. And it
+doesn't need a better model to advance. A tired afternoon is enough. Each better model just makes
+the tired-afternoon approval easier.
+
+## Why math goes first
+
+In most fields a human has to judge the output, which keeps a human in the loop whether anyone
+wants one or not. Math has Lean. The checker accepts or rejects a proof with certainty, cheaply,
+and without anyone reading it. That's the missing piece for an ouroboros: a model that generates,
+gets checked by a judge needing no human, and trains on its own successes.
+
+So the order isn't arbitrary. The fields with perfect verifiers lose their human heads first, and
+math has the most perfect verifier there is.
+
+## The waterline
+
+**The waterline moves, and it moves one way.** It's set by what the AI can do without the human.
+Every model release raises it. Whatever needs an exceptional steerer today needs an ordinary one
+later, then none.
+
+GRH needed an exceptional rider this November. The open question, from the cheap seats, is what
+it takes next year: an ordinary mathematician with a good model? An ordinary person? A hydra of
+agents with no rider? Nobody knows, because nobody has run the counterfactual. GRH is one data
+point with no control.
+
+That's also why it can be measured. Take a set of Lean problems with known proofs, graded by
+difficulty. Run the same model in five arms: AI alone, AI steering AI, a swarm, an ordinary person
+plus AI, an expert plus AI. The checker scores them all, so no judge is needed. The waterline is
+the hardest problem where a human-steered arm still beats the best AI-only arm. Re-run it on each
+release. How far the line drops per release is a progress measure for the whole transition. Track
+the handover signals on the human arms, and you can also see whether the humans in them are
+steering or just approving.
+
+As far as I know, nobody has drawn that curve yet.
+
+## What might stay human
+
+Maybe nothing stays human for good. A few candidates hold out longest:
+
+- **Choosing what's worth proving.** The checker can say a proof is correct. It can't say the
+  theorem matters.
+- **Deciding whether the statement says what we think it says.** A formal proof of the wrong
+  statement is a perfect answer to the wrong question.
+- **Understanding.** If proofs become machine work, making them understood may become its own
+  craft. Granville and Radziwiłł's complaints about GRH's clarity point here.
+
+All three still leave traces, and traces are training data. So even these are held loosely.
+
+## The stopwatch
+
+The centaur had a human head. The jockey has a human rider. The hydra has a human at the rail
+with a stopwatch, timing a race they're no longer in.
+
+The view from the normie side is that the rail is getting crowded. An ordinary person with a model
+can already rebuild a proof they can't read, re-run a check, ask for an explanation. That isn't
+nothing. Someone has to time the race, keep a record of where the waterline sits, and notice when
+a result can't be trusted.
+
+What nobody can say yet is how long the stopwatch stays in human hands.
+
+---
+
+*Written with Claude. The questions and the arc are mine; much of the wording is Claude's.*
+
+*Sources: the Wikipedia article as read on Nov 28 and the quotes it cites; line counts for the
+condensed versions from the pinned commits. Wikipedia gives smaller figures (300,000 and 76,000)
+without saying how it counted.*
