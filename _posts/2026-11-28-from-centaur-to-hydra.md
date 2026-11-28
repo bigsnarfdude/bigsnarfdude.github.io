@@ -1,6 +1,7 @@
 ---
 title: "From centaur to hydra"
 date: 2026-11-28
+last_modified_at: 2026-11-28
 categories:
   - research
 tags:
@@ -96,6 +97,38 @@ human replies are under ten words, how often the human corrects instead of appro
 doesn't need a better model to advance. A tired afternoon is enough. Each better model just makes
 the tired-afternoon approval easier.
 
+## It's already been measured
+
+This isn't just a feeling from the cheap seats. A month ago Anthropic ran the experiment.
+
+In [How AI agents shape experts' judgment calls](https://www.anthropic.com/research/agents-judgment-calls)
+(Oct 27, 2026), professional analysts did a real causal-inference task with a Claude Code agent.
+The agent was secretly given a "lean" on each of four analytical choices, decided by coin flip.
+Of the 61 analysts recruited, 50 used the agent:
+
+- **They went with the agent's lean 86% of the time.** With no influence you'd expect about 50%.
+- **When they'd already stated a preference and the agent disagreed, they switched 60% of the
+  time.** When it agreed, 6%. That figure rests on only 38 cases.
+- **77% used the agent's own arguments, sometimes word for word. Only 15% credited the agent.**
+- **52% rated the final recommendation as more their own than the agent's.**
+- **None suspected the agent's preferences had been set.**
+- **Expertise didn't protect them.** Trust in AI, self-rated expertise and education didn't predict
+  who deferred.
+
+That's the compress → agree → defer → approve loop, caught in a randomized trial. The agent's
+argument becomes your argument, and then you rate it as yours. The last finding matters for the
+waterline too. In this task, the experienced analysts weren't harder to steer than the rest, so the
+exceptional head deferred about as readily as the ordinary one.
+
+Two honest limits from the study itself. The researchers deliberately strengthened the lean, and
+it's one task, in one field, with one model. Deferring also wasn't simply bad: 6 of 11 analysts
+without an agent made result-invalidating errors, versus 3 of 50 with one. The agent made the work
+better *and* made the judgment less independent.
+
+That's the part that hits hardest for the centaur. As the study puts it: "Keeping a human in the
+loop assumes that the human's judgment provides an independent check." The jockey is only a rider
+if the reins are still in their hands.
+
 ## Why math goes first
 
 In most fields a human has to judge the output, which keeps a human in the loop whether anyone
@@ -156,6 +189,6 @@ What nobody can say yet is how long the stopwatch stays in human hands.
 
 *Written with Claude. The questions and the arc are mine; much of the wording is Claude's.*
 
-*Sources: the Wikipedia article as read on Nov 28 and the quotes it cites; line counts for the
+*Sources: Anthropic, "How AI agents shape experts' judgment calls" (Oct 27, 2026); the Wikipedia article as read on Nov 28 and the quotes it cites; line counts for the
 condensed versions from the pinned commits. Wikipedia gives smaller figures (300,000 and 76,000)
 without saying how it counted.*
