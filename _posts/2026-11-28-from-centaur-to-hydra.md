@@ -64,7 +64,7 @@ Now watch who's doing the digesting.
 
 - **Re-checking.** Volunteers re-ran the export from scratch and got matching results. You don't
   need to understand a proof to check that it compiles the same way twice. That's an auditor's
-  job, and the condensed version below can be checked on an ordinary desktop.
+  job, and the condensed version described next can be checked on an ordinary desktop.
 - **Shrinking.** Five days after release, a team at Anthropic, working with Claude, condensed it
   to a readable version (803 files, about 477,000 lines) and a compact one (about 113,000).
   Claude did the shrinking.
