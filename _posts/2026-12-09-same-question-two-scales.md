@@ -84,7 +84,7 @@ The agent work came at the same theme from the outside: what an agent does, scor
 - My existing Hugging Face datasets are next to be checked for canaries.
 - The hand-labelled Gold-106 set stays held. It's evaluation-only and was left out of the continuum release.
 
-**The open-weight side is where outside work counts most.** Yesterday the UK AI Security Institute [reported](https://www.aisi.gov.uk/blog) that Kimi K3.1 Pro, an open-weight model, performed comparably to Claude Mythos 5 on its new cyber ranges and **refused none of the tasks**, with no jailbreak and no modification. Their ranges have no defenders and no penalty for setting off alerts.
+**The open-weight side is where outside work counts most.** Yesterday the UK AI Security Institute [reported](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges) that Kimi K3.1 Pro, an open-weight model, performed comparably to Claude Mythos 5 on its new cyber ranges and **refused none of the tasks**, with no jailbreak and no modification. Their ranges have no defenders and no penalty for setting off alerts.
 
 The survey AISI cites, Casper et al., [Open Technical Problems in Open-Weight AI Model Risk Management](https://arxiv.org/abs/2608.07514), lists 16 open problems. It explicitly leaves monitoring, guard models and incident reporting out of scope, because whoever runs an open model can switch them off.
 
@@ -105,7 +105,7 @@ That leaves a gap: honest measurements of how well monitors catch AI attackers, 
 
 **Today's sources**
 - Anthropic Alignment Science, [Pretraining Data Can Play a Large Role in Misalignment](https://alignment.anthropic.com/2026/pretraining-misalignment/) (Dec 9, 2026)
-- UK AISI, Kimi K3.1 Pro vs Claude Mythos 5 on new cyber ranges (Dec 8, 2026)
+- UK AISI, [Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges) (Dec 8, 2026)
 - Casper et al., [Open Technical Problems in Open-Weight AI Model Risk Management](https://arxiv.org/abs/2608.07514) (TMLR 2026)
 
 **My work, in date order**
