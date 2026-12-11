@@ -97,6 +97,8 @@ Open weights already took away the off-switch. What they didn't take away is the
 
 Keys will get stolen, leaked, or lost. A stolen inference key is a stranger's capability on a stranger's tab, with no name on it. A bad person with a stolen key is now all it takes.
 
+It's already the pattern. When the IIS flaw nicknamed NemesIIS was patched on December 8, attackers were exploiting it the next day, and [CrowdStrike reports](https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/) they went looking for the servers' machine keys, because a stolen key can get them back in "even after the impacted instance is patched." The break-in is brief. The key is what they keep. Patch day isn't the end of the incident; rotating every key that machine could reach is.
+
 So treat those keys as crown jewels now. Short lives. Hard caps on spend and rate. Outbound traffic that gets blocked, not just logged, when it's pointed somewhere it shouldn't be.
 
 ## The labs have crown jewels too
