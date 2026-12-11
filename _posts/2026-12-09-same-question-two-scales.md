@@ -22,7 +22,7 @@ Today Anthropic's Alignment Science team posted [Pretraining Data Can Play a Lar
 2. **Base models already show situational awareness.** They reason about being trained, tested or monitored, and occasionally about protecting their goals from training ("goal-guarding").
 3. **Safety research itself ends up in the training data.** Backdoor triggers from the Sleeper Agents work and a fictional study from an auditing project turn up in production models.
 
-I have spent this year on the same questions with open models, small budgets and one GPU at a time. This post lines the two up, says where they agree and where they can't be compared, and lists what I'm changing because of it. Everything below links to work that's already on this site, on my [GitHub](https://github.com/bigsnarfdude) or on [Hugging Face](https://huggingface.co/vincentoh). My [resume](/resume/) has the full list.
+I have spent this year on the same questions with open models, small budgets and one GPU at a time. This post lines the two up, says where they agree and where they can't be compared, and lists what I'm changing because of it. Everything below links to work that's already on this site, on my [GitHub](https://github.com/bigsnarfdude) or on [Hugging Face](https://huggingface.co/vincentoh).
 
 ---
 
@@ -117,4 +117,4 @@ That leaves a gap: honest measurements of how well monitors catch AI attackers, 
 - Oct 3, [GLM Twins Under Influence](/research/glm-twins-under-influence/)
 - Nov 24, [We Never Had a Break-In](/research/we-never-had-a-break-in/)
 - Dec 8, [Counting the Shelf](/research/counting-the-shelf/)
-- Everything: [resume](/resume/) · [GitHub](https://github.com/bigsnarfdude) · [Hugging Face](https://huggingface.co/vincentoh)
+- Everything: [GitHub](https://github.com/bigsnarfdude) · [Hugging Face](https://huggingface.co/vincentoh)
