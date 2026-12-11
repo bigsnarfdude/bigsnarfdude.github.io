@@ -94,6 +94,8 @@ A new model, run through the same sandbox and the same five arms the day it appe
 
 ## The window is closing
 
+*Update, December 10, 2026: three months later this reads as dated. Anthropic's December Alignment Risk Update measured both gaps on its newest model. Follow-up: [The Window Is Closed]({% post_url 2026-12-10-the-window-is-closed %}).*
+
 Today we can still watch an agent decide whether to cover its tracks. That is not a stable property of these systems. It rests on two gaps, and scale erodes both.
 
 ### 1. The privilege gap
