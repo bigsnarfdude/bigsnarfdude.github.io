@@ -99,6 +99,18 @@ Keys will get stolen, leaked, or lost. A stolen inference key is a stranger's ca
 
 So treat those keys as crown jewels now. Short lives. Hard caps on spend and rate. Outbound traffic that gets blocked, not just logged, when it's pointed somewhere it shouldn't be.
 
+## The labs have crown jewels too
+
+The same day I finished this, Anthropic put out [an update to its risk assessments](https://www.anthropic.com/news/risk-report-updates). One line stopped me: "we don't think any frontier model developer currently has strong enough security measures to stop the most sophisticated, well-resourced threat actors from stealing model weights or other key assets."
+
+Security was the main reason they moved their AI research risk from "low" to "uncertain." They've held back their next big training run until January, partly to harden it, and they now require locked-down computing clusters for training and running their most capable models.
+
+Weights are only the most obvious jewel. A frontier lab also holds its methods, its training recipes, its data, its research, and the harnesses its own models work inside. Steal the weights and a closed model becomes an open one: no off-switch, same as the models I tested above. Steal the harnesses and the training setup and you have the workshop, not just the product. That's the Slammer lesson again: the build and test machines are the soft way into everything else.
+
+And the thing being guarded is starting to do the research itself. Anthropic says it has "started to see some cases where models develop an improvement on their own from start to finish that's good enough to be used directly in production." The crown jewels are getting more valuable and more automated at the same time.
+
+So none of what follows is only for small businesses. By their own account, the labs need the fire-safe building too, and don't have it yet.
+
 ## Sprinklers, not a faster truck
 
 My gut said defenders have to get to machine speed and machine volume, or it's a losing game. The fire picture said stop waiting for the brigade and build the fire-safe building.
