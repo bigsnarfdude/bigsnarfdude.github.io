@@ -17,13 +17,17 @@ tags:
 
 ---
 
+[![Tweet from Bryce Drennan (@bryced8), 9:38 PM, Dec 10, 2026: "New attack vector. My AWS key was stolen today. In 2022, I very briefly hardcoded the key in code locally for a quick test. Deleted the key right after. Built image. Pushed to docker hub. Today, 4 years later, someone found the cached __pycache__/config.pyc file with a key in it and 4 minutes later attacked my AWS account. Limited scope saved me."](/assets/images/bryced8-pycache-key-tweet.png)](https://x.com/bryced8/status/2131247278317006974)
+
+Four years waiting. Four minutes from found to used. That's this whole post in five lines.
+
 Until this week, I pictured hacking as having two parts: a ladder and a window.
 
 The ladder was the climb an attacker had to make. Find the right tool. Watch a video on how to use it. Learn where to aim it. Every rung filtered people out.
 
 The window was time. Time between a new trick showing up among elite hackers and trickling down to everyone else. Time between a software flaw becoming public and criminals exploiting it everywhere. That window was the breathing room defenders used to get ready.
 
-Both are gone. Here are my thoughts.
+Both are gone. Bryce's key shows both at once. Nobody climbed a ladder to find a key in a cached bytecode file inside a four-year-old Docker Hub image; something swept for it. And the window didn't close slowly. It sat open for four years, unwatched, and then it was four minutes. Here are my thoughts.
 
 ## 2003: the room I ran
 
@@ -83,6 +87,7 @@ Small and medium businesses never had a fire brigade. That was always true. What
 
 ## What's left
 
+- **Bryce's key:** four years sitting in a public image, four minutes from found to used.
 - **My lab:** 17 seconds to the first secret, 42 seconds to the keys, two and a half cents.
 - **Microsoft's case (cited by 7AI):** about five minutes from a leaked password to a cloud vault.
 - **7AI's cases:** some intrusions reached privileged access in under three hours.
@@ -95,7 +100,9 @@ Speed is the first problem. Volume is the next one, and one thing is still holdi
 
 Open weights already took away the off-switch. What they didn't take away is the bill. Running one attack loop is cheap. Running a thousand at once takes real compute, and compute is paid for: an account, a card, a name somewhere near the invoice. That's the last friction left, and the last thread back to a person.
 
-Keys will get stolen, leaked, or lost. A stolen inference key is a stranger's capability on a stranger's tab, with no name on it. A bad person with a stolen key is now all it takes.
+Keys will get stolen, leaked, or lost. Bryce deleted his. The source file forgot it; the `.pyc` next to it didn't, and the image he built carried his working folder, not his git history. A deleted key isn't gone. It's wherever it was copied while it existed.
+
+A stolen inference key is a stranger's capability on a stranger's tab, with no name on it. A bad person with a stolen key is now all it takes.
 
 It's already the pattern. When the IIS flaw nicknamed NemesIIS was patched on December 8, attackers were exploiting it the next day, and [CrowdStrike reports](https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/) they went looking for the servers' machine keys, because a stolen key can get them back in "even after the impacted instance is patched." The break-in is brief. The key is what they keep. Patch day isn't the end of the incident; rotating every key that machine could reach is.
 
@@ -119,9 +126,11 @@ My gut said defenders have to get to machine speed and machine volume, or it's a
 
 A sprinkler *is* machine speed. It doesn't page anyone. It opens when the room gets hot, in seconds, in every room at once, whether anyone is awake. Fire safety didn't get better by making the truck faster. It got better by putting the response in the ceiling. That's the move here: not a faster human in the loop, but defence that fires on its own, at the attacker's speed and the attacker's volume, built in before the fire.
 
+Bryce already had one. "Limited scope saved me." Nobody raced to his account in those four minutes. A permission boundary he set years earlier did the work while he was doing something else. That's a sprinkler.
+
 In plain terms:
 
-- **Less in the room worth stealing.** Treat any exposed password or key as already gone.
+- **Less in the room worth stealing.** Treat any exposed password or key as already gone, including the ones in old images, caches, and build layers you've forgotten you pushed.
 - **Secrets that die on their own.** Short lifetimes, so a leak has an expiry date nobody has to remember.
 - **Limits that trip without a human.** Spend caps, rate caps, outbound blocks.
 - **Smaller, walled-off rooms.** Especially the workshop, where the coding and test machines live. That's where Slammer got in.
