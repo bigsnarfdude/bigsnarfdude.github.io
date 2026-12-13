@@ -6,7 +6,7 @@ title: ""
 
 I'm bigsnarfdude. I like open source AI safety and live in Canada.
 
-I'm interested in **developmental interpretability research**.
+I work on AI control: I measure how much weak monitors miss when an agent hides misbehaviour, using sandboxed rooms where the ground truth is read from disk, and I test whether interpretability probes recover what text monitors miss.
 
 ## Contact
 

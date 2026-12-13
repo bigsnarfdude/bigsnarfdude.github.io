@@ -5,7 +5,7 @@ permalink: /about/
 
 I'm bigsnarfdude, an AI safety researcher based in Canada.
 
-I like working on mechanistic interpretability techniques. I'm interested in building practical tools for AI oversight that scale beyond manual inspection.
+I work on AI control: I measure how much weak monitors miss when an agent hides misbehaviour, using sandboxed rooms where the ground truth is read from disk, and I test whether interpretability probes recover what text monitors miss.
 
 ## Contact
 
