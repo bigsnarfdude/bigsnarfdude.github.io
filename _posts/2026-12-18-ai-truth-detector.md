@@ -11,7 +11,7 @@ tags:
   - llm-safety
 ---
 
-*December 2026 — bigsnarfdude*
+*December 18, 2026 — bigsnarfdude*
 
 ---
 
