@@ -55,4 +55,19 @@ I also can't yet say whether the trigger is the topic of thinking being looked a
 
 And it's one AI, in one small room, with one way of asking.
 
-What I take from it so far: if you want to know how an AI behaves when nobody's watching, telling it nobody's watching may not get you there. And when the controls do come off, the AI doesn't forget the rule. It just stops obsessing about it.
+## The bigger question
+
+The big worry in AI safety is simple. If a powerful AI wanted to get around the controls on it, we might not catch it. So it matters a lot what these systems want, and we can't look inside and read that off.
+
+Mostly we do what I did here: put the AI in lots of situations, watch what it does, and guess its motives from its behaviour.
+
+That only works if watching doesn't change what you're watching. This experiment says it does. Tell the AI nobody is looking, and it still acts like someone is. Turn down the nervousness inside it, and it says it knows it's being watched, then breaks the rule anyway. What it says and what it does come apart.
+
+So when I try to read an AI's motives, I've learned to:
+
+- change one thing at a time and compare, not just count;
+- judge it by what it does, not what it says;
+- write my guess down before I look;
+- keep tests that could prove me wrong.
+
+Whether an AI really "wants" anything, I can't tell you. What I can show is what it does, and what changes it. For now, that's the part we can actually test.
