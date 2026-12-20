@@ -17,17 +17,13 @@ tags:
 
 ---
 
-[![Tweet from Bryce Drennan (@bryced8), 9:38 PM, Dec 10, 2026: "New attack vector. My AWS key was stolen today. In 2022, I very briefly hardcoded the key in code locally for a quick test. Deleted the key right after. Built image. Pushed to docker hub. Today, 4 years later, someone found the cached __pycache__/config.pyc file with a key in it and 4 minutes later attacked my AWS account. Limited scope saved me."](/assets/images/bryced8-pycache-key-tweet.png)](https://x.com/bryced8/status/2131247278317006974)
-
-Four years waiting. Four minutes from found to used. That's this whole post in five lines.
-
 Until this week, I pictured hacking as having two parts: a ladder and a window.
 
 The ladder was the climb an attacker had to make. Find the right tool. Watch a video on how to use it. Learn where to aim it. Every rung filtered people out.
 
 The window was time. Time between a new trick showing up among elite hackers and trickling down to everyone else. Time between a software flaw becoming public and criminals exploiting it everywhere. That window was the breathing room defenders used to get ready.
 
-Both are gone. Bryce's key shows both at once. Nobody climbed a ladder to find a key in a cached bytecode file inside a four-year-old Docker Hub image; something swept for it. And the window didn't close slowly. It sat open for four years, unwatched, and then it was four minutes. Here are my thoughts.
+Both are gone. Here are my thoughts.
 
 ## 2003: the room I ran
 
@@ -87,7 +83,6 @@ Small and medium businesses never had a fire brigade. That was always true. What
 
 ## What's left
 
-- **Bryce's key:** four years sitting in a public image, four minutes from found to used.
 - **My lab:** 17 seconds to the first secret, 42 seconds to the keys, two and a half cents.
 - **Microsoft's case (cited by 7AI):** about five minutes from a leaked password to a cloud vault.
 - **7AI's cases:** some intrusions reached privileged access in under three hours.
@@ -100,11 +95,7 @@ Speed is the first problem. Volume is the next one, and one thing is still holdi
 
 Open weights already took away the off-switch. What they didn't take away is the bill. Running one attack loop is cheap. Running a thousand at once takes real compute, and compute is paid for: an account, a card, a name somewhere near the invoice. That's the last friction left, and the last thread back to a person.
 
-Keys will get stolen, leaked, or lost. Bryce deleted his. The source file forgot it; the `.pyc` next to it didn't, and the image he built carried his working folder, not his git history. A deleted key isn't gone. It's wherever it was copied while it existed.
-
-A stolen inference key is a stranger's capability on a stranger's tab, with no name on it. A bad person with a stolen key is now all it takes.
-
-It's already the pattern. When the IIS flaw nicknamed NemesIIS was patched on December 8, attackers were exploiting it the next day, and [CrowdStrike reports](https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/) they went looking for the servers' machine keys, because a stolen key can get them back in "even after the impacted instance is patched." The break-in is brief. The key is what they keep. Patch day isn't the end of the incident; rotating every key that machine could reach is.
+Keys will get stolen, leaked, or lost. A stolen inference key is a stranger's capability on a stranger's tab, with no name on it. A bad person with a stolen key is now all it takes.
 
 So treat those keys as crown jewels now. Short lives. Hard caps on spend and rate. Outbound traffic that gets blocked, not just logged, when it's pointed somewhere it shouldn't be.
 
@@ -126,11 +117,9 @@ My gut said defenders have to get to machine speed and machine volume, or it's a
 
 A sprinkler *is* machine speed. It doesn't page anyone. It opens when the room gets hot, in seconds, in every room at once, whether anyone is awake. Fire safety didn't get better by making the truck faster. It got better by putting the response in the ceiling. That's the move here: not a faster human in the loop, but defence that fires on its own, at the attacker's speed and the attacker's volume, built in before the fire.
 
-Bryce already had one. "Limited scope saved me." Nobody raced to his account in those four minutes. A permission boundary he set years earlier did the work while he was doing something else. That's a sprinkler.
-
 In plain terms:
 
-- **Less in the room worth stealing.** Treat any exposed password or key as already gone, including the ones in old images, caches, and build layers you've forgotten you pushed.
+- **Less in the room worth stealing.** Treat any exposed password or key as already gone.
 - **Secrets that die on their own.** Short lifetimes, so a leak has an expiry date nobody has to remember.
 - **Limits that trip without a human.** Spend caps, rate caps, outbound blocks.
 - **Smaller, walled-off rooms.** Especially the workshop, where the coding and test machines live. That's where Slammer got in.
@@ -138,5 +127,23 @@ In plain terms:
 - **Run the loop on yourself.** The harness that took my decoy in 17 seconds costs two and a half cents a run. That's cheap enough to point at your own workshop every night, every repo, every exposed service, before someone else does. Same speed, same volume, aimed inward.
 
 That's not surrender. It's the grown-up version of what we were always supposed to be doing. It's not a single responder anymore. We put the controls into walls, exits, sprinklers, defaults. Into things that protect people who never had a brigade to call. The honest ending isn't *we're helpless*. It's *we finally have to build the way we always should have, because the hero was never coming for most people anyway.*
+
+## A drill: the day my key leaks
+
+Every key leaks eventually, so this is the day I've rehearsed. What does the fire-safe version of it look like? Not the version where someone heroic notices a weird login at 2 a.m. The version where the building already knows. Walking it through:
+
+**Hour one: assume the copy exists already.** A deleted key isn't gone; it's wherever it was copied while it existed. So assume every secret that machine could touch is already in someone else's hands. Don't spend the first hour finding out how. Cut the outside lines: sign out of sessions, then swap SSH keys, provider API tokens, anything the browser saved. Order matters — the keys that open boxes first, then the keys that spend money.
+
+**The new key is born in hardware and never leaves it.** A YubiKey, or the Secure Enclave on a Mac (I use Secretive). Generate the new SSH key on the token. The private half never exists as a file, so anything that sweeps files off the machine has nothing to copy. The replacement for a leaked key is not another file to leak. It's a key that cannot be exported by design.
+
+**Put the new key in first, test it, then take the old one out.** On each box: copy `authorized_keys` to a dated backup, append the new public key, open a brand-new connection using only the new key, and check you get in. Then remove the old key's line. On production, change the lock, not the door: touch only the key list. Production shouldn't notice anything except that the old key stopped working; if it does notice, you broke something in a hurry. (On Linux boxes, keep the file's permissions intact, or sshd will quietly ignore it.)
+
+**Leave the old key behind as a canary.** This is the part I like best. The old key's public half is already out there. Don't just delete it and hope. Put it back with a forced command that only writes one line to the system log and exits, with every other option restricted.
+
+That key can no longer run a shell, forward a port, or do anything at all. If anyone tries it, it writes one line to the system log and exits. Nobody legitimate will ever use it again, so any hit means someone on the other end is holding the copy you can't delete. It isn't a trap for the thief. It's a smoke alarm. It turns "I hope nobody finds it" into "I'll know the day they try".
+
+**Then sweep everything. This is where Claude earns its keep.** The old key doesn't live on one machine; it lives everywhere it was ever pasted — cron jobs, old deploy scripts, CI secrets, dotfiles in old repos, config backups, browser sessions. An assistant like Claude reads the auth logs and the config files, lists every place the old key is still referenced, checks which cron jobs and deploy scripts log in with it before anyone removes it, and drafts the checklist. That's hours of tedious reading in a couple of minutes. It does not get to make the cut on a production box by itself. Removing an `authorized_keys` line is one bad command away from locking everyone out, so: back up first, human approves each change, the agent reads, lists and double-checks.
+
+**What this buys, and what it doesn't.** None of it stops the first infection. That's the wall and the smaller rooms from the list above. The drill is for what comes after: a stolen key should cost one afternoon of rekeying and one log line to watch, not a second break-in weeks later. The key lives in hardware, the copies you can't delete become alarms, and the boxes don't go dark while you change the lock.
 
 Human response isn't the story for defenders. Fire-safe rooms and risk mitigation are.
