@@ -35,6 +35,15 @@ Here's what METR's side looks like, from METR itself:
 *Each circle is a whole team of agents, 1,007 teams over the full investigation. Image:
 [METR](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/), CC-BY, resized.*
 
+And here's the other side, growing from March to December. METR is the small cluster it zooms in on:
+
+<iframe id="agent-swarm" src="/assets/viz/agent-swarm.html" title="Animation: agents and employees at Anthropic, March to December 2026, with METR as a tiny cluster at the edge" style="width:100%;border:0;aspect-ratio:16/10" scrolling="no" loading="lazy"></iframe>
+<script>addEventListener("message",function(e){var f=document.getElementById("agent-swarm");if(e.source===f.contentWindow){if(e.data.agentSwarmHeight)f.style.height=e.data.agentSwarmHeight+"px"}})</script>
+
+*One dot is one agent or one person. These are agents running at once, not the weekly totals above, and
+most months are estimates. Dot positions and lines are illustrative. Recreated from
+[a video by Jonas Geiping](https://x.com/jonasgeiping/status/2135772104251277700), made with Opus 5.6.*
+
 There's no way those humans are in the loop. They set goals and they sign things. They aren't
 checking the work, because nobody could.
 
