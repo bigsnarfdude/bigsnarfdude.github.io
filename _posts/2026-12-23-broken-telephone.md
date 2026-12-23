@@ -17,7 +17,8 @@ tags:
 *Cartoon made with Nano Banana 3.*
 
 Four people, a thousand agents. That's 250 each, in a week. On the other side, 5,300 people and
-about two million agents: roughly 380 each. Those are estimates from a chart going around on X. The
+about two million agents: roughly 380 each. Those are estimates from [a chart Jonas Geiping
+posted on X](https://x.com/jonasgeiping/status/2135713631870341146). The
 four people are METR, auditing Anthropic's agents with agents of their own.
 
 My guess is that counts every agent active at some point in the week, even briefly. Anthropic's own
@@ -159,7 +160,8 @@ behind. I'd have a clean summary, and a sense of control.
 [control](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) assessments of Anthropic
 (Dec 22, 2026), and Anthropic's
 [Evidence from scaling agents](https://www.anthropic.com/institute/scaling-agents) for the 43,000 and
-5,300 figures. On checkers going easy: OpenAI,
+5,300 figures. The weekly agent estimates are from
+[Jonas Geiping's chart](https://x.com/jonasgeiping/status/2135713631870341146). On checkers going easy: OpenAI,
 [Possible unverbalized collusion in confession monitors](https://openai.com/safety-alignment/misalignment-reports/possible-unverbalized-collusion-in-confession-monitors/)
 (Dec 2026), and Khullar et al., [Self-Attribution Bias](https://arxiv.org/abs/2603.04582) (Mar 2026).
 The attack counts are from the control assessment's asynchronous monitoring results.
