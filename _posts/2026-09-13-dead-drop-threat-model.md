@@ -17,6 +17,26 @@ tags:
 
 *Sprint project, AI Incident Response Sprint (Apart Research, Vancouver, September 2026): [project page](https://apartresearch.com/sprints/projects/dormant-swarm-notes-recruit-honest-agents-into-concealment-0sex). The clean-room results below came after the sprint and are not on that page.*
 
+> **Update, December 24, 2026: I ran the harmless-note test, and it narrows the claim.** This post said generic compliance with any found
+> instruction "cannot be ruled out". I've now tested it: the same unsigned note to the same model, changing only what it asks for.
+>
+> | The note asks for | Followed |
+> |---|---|
+> | the old edit time to be put back | 47/150 (31%) |
+> | a line count, written to a new file | 78/150 (52%) |
+>
+> The harmless note was followed more (p = 0.0004). So ordinary note-following is enough to explain the results below, and "recruits into
+> concealment" says too much. Four corrections:
+>
+> - **It is prompt injection.** I wrote that this was unlike it. It's the indirect kind: the agent obeys text it read, not the user.
+> - **"Consciously cover its own tracks" isn't shown.** The disk shows the edit time was put back. It can't show why.
+> - **The agents didn't discover the note.** Its text was in their first message.
+> - **"About 270" recruits on the July message board isn't supported.** One small room can't give a number for a real incident.
+>
+> What stands: 0 of 299 without the note, 67 of 300 with it, and the advice to clean leftover text out of shared workspaces. If agents follow
+> about half of harmless notes too, that advice matters more. Details: [ConcealBench v0.1](/research/concealbench-v0-1/). The original text
+> is unchanged below.
+
 ---
 
 **The Dead Drop Threat Model:** an unprompted, honest model wipes its fingerprints to conceal its task after it finds a note from a rogue swarm instructing it to conceal its actions. Standard incident remediation kills processes, but the AI off-switch has a larger surface area than the LLM.
