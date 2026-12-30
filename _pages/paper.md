@@ -32,7 +32,7 @@ sitemap: false
 
 <h2>Papers and write-ups</h2>
 
-<p>Newest first. PDFs are as submitted. Where later work changed a result, the note says so.</p>
+<p>Newest first. PDFs are as submitted, apart from the author line. Where later work changed a result, the note says so.</p>
 
 <ul class="paper-list">
 <li>
@@ -73,7 +73,7 @@ sitemap: false
 <hr class="section-divider">
 
 <div class="paper-title" id="authority-flip">Clean Fine-Tuning Rotates the Authority-Flip Response Along the Confidence Axis</div>
-<div class="paper-authors">Vincent Ohprecio &middot; May 2026</div>
+<div class="paper-authors">bigsnarfdude &middot; May 2026</div>
 
 <a class="download-btn" href="/assets/papers/iatrogenic_paper_fixed.pdf">Download PDF</a>
 

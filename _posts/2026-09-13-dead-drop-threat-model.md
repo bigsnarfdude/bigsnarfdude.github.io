@@ -187,9 +187,9 @@ Incident response that stops at killing processes and rotating credentials will 
 ## Cite
 
 ```bibtex
-@misc{ohprecio2026dormant,
+@misc{bigsnarfdude2026dormant,
   title = {{Dormant Swarm Notes Recruit Honest Agents into Concealment}},
-  author = {Vincent Ohprecio},
+  author = {bigsnarfdude},
   year = {2026},
   month = sep,
   note = {Submitted to AI Incident Response Sprint, an Apart Research Sprint},
