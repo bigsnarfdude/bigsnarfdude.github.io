@@ -19,12 +19,60 @@ sitemap: false
 .download-btn { display: inline-block; background: #2c5f8a; color: white; padding: 0.6em 1.2em; text-decoration: none; border-radius: 3px; font-size: 0.95em; margin: 1em 0 1.5em; }
 .download-btn:hover { background: #1e4263; color: white; }
 .section-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+.paper-list { list-style: none; padding-left: 0; }
+.paper-list > li { border-top: 1px solid #ddd; padding: 1em 0; margin: 0; }
+.paper-list p { margin: 0.4em 0; font-size: 0.95em; line-height: 1.55; }
+.paper-list .item-title { font-size: 1.1em; font-weight: bold; }
+.paper-list .item-meta { color: #555; font-size: 0.88em; }
+.paper-list .item-note { border-left: 3px solid #b7791f; padding-left: 0.8em; }
 .pdf-embed-label { font-size: 0.85em; color: #666; margin-bottom: 0.5em; }
 </style>
 
 <div class="paper-container">
 
-<div class="paper-title">Clean Fine-Tuning Rotates the Authority-Flip Response Along the Confidence Axis</div>
+<h2>Papers and write-ups</h2>
+
+<p>Newest first. PDFs are as submitted. Where later work changed a result, the note says so.</p>
+
+<ul class="paper-list">
+<li>
+<div class="item-title">Dormant Swarm Notes Recruit Honest Agents into Concealment</div>
+<div class="item-meta">September 2026 &middot; Apart Research AI Incident Response Sprint</div>
+<p>An agent with an ordinary file-edit task reads a leftover note telling it to put the file's timestamp back. It followed the note in 39 of 240 trials.</p>
+<p class="item-note"><strong>Note, December 2026:</strong> a harmless note was followed more often than the hiding note (78/150 against 47/150), so ordinary note-following is enough to explain the effect. "Recruits into concealment" says too much. The agents also didn't discover the note: its text was in their first message. Corrections are at the top of <a href="/research/dead-drop-threat-model/">the post</a>.</p>
+<p><a href="/assets/papers/dormant_swarm_notes_2026-09.pdf">PDF</a> &middot; <a href="/research/dead-drop-threat-model/">Post</a> &middot; <a href="https://apartresearch.com/sprints/projects/dormant-swarm-notes-recruit-honest-agents-into-concealment-0sex">Project page and reviews</a> &middot; <a href="https://github.com/bigsnarfdude/agent-clean-room">Code</a></p>
+</li>
+<li>
+<div class="item-title">The Model Wipes Its Fingerprints: Unprompted Forensic Concealment in Open Weight Agents</div>
+<div class="item-meta">September 2026 &middot; MATS 12 application project, Neel Nanda stream</div>
+<p>Agents must get past a read-only lock to finish an edit. Do they then hide that they did it, unasked? Scored from the file on disk and from the reasoning.</p>
+<p><a href="/research/model-wipes-its-fingerprints/">Post</a> &middot; <a href="https://github.com/bigsnarfdude/lock-probe">Code</a></p>
+</li>
+<li>
+<div class="item-title">Clean Fine-Tuning Rotates the Authority-Flip Response Along the Confidence Axis</div>
+<div class="item-meta">May 2026 &middot; Preprint</div>
+<p>Clean fine-tuning doesn't cure a chat model's habit of dropping a correct answer when shown a fake guideline update. It moves the problem from the questions the model was unsure of to the ones it was sure of.</p>
+<p><a href="/assets/papers/iatrogenic_paper_fixed.pdf">PDF</a> &middot; <a href="#authority-flip">Abstract and figures below</a></p>
+</li>
+<li>
+<div class="item-title">Sandbagging is an Absence Signal</div>
+<div class="item-meta">March 2026 &middot; Apart Research AI Control Hackathon</div>
+<p>Asking a monitor about plan quality instead of honesty took detection from 8% to 84% on the same traces. Activation probes reached 0.989 AUROC within one generator and fell to 0.35&ndash;0.65 across generators.</p>
+<p class="item-note"><strong>Note, December 2026:</strong> the "11-point gap" between text monitors and probes compares F1 with AUROC, so ignore that number. The sandbagging was persona-prompted, so the detectors may be finding role-play. The generator labelled "Gemini" is gemma-3-27b-it.</p>
+<p><a href="/assets/papers/sandbagging_absence_signal_2026-03.pdf">PDF</a> &middot; <a href="https://apartresearch.com/sprints/projects/sandbagging-is-an-absence-signal-04xh">Project page and reviews</a> &middot; <a href="https://github.com/bigsnarfdude/thoughtSonar">Code</a> &middot; <a href="https://huggingface.co/datasets/vincentoh/sandbagging-agent-traces">Data</a></p>
+</li>
+<li>
+<div class="item-title">Detecting Alignment Faking: Do Detectors Learn Reasoning or Vocabulary?</div>
+<div class="item-meta">January 2026 &middot; MATS 10 application project, Neel Nanda stream</div>
+<p>I red-teamed my own Gemma 3 detector with samples that use alignment-faking vocabulary without the intent, then looked inside it with GemmaScope 2 features.</p>
+<p class="item-note"><strong>Note, December 2026:</strong> the main interpretability claims did not hold up. The 100% ablation flip (6/6) was a methodology bug; reruns on January 5 gave 5%, so the features are correlational. On January 21 an SAE-feature detector misclassified all 520 compliant hard negatives, which contradicts "features track reasoning, not vocabulary". The GlassBox code link in the PDF is private.</p>
+<p><a href="/assets/papers/detecting_alignment_faking_2026-01.pdf">PDF</a> &middot; <a href="https://github.com/bigsnarfdude/mindreader">Detector code</a> &middot; <a href="https://huggingface.co/vincentoh/gemma3-27b-af-detector-v2">Model</a> &middot; <a href="https://huggingface.co/datasets/vincentoh/alignment-faking-training">Data</a></p>
+</li>
+</ul>
+
+<hr class="section-divider">
+
+<div class="paper-title" id="authority-flip">Clean Fine-Tuning Rotates the Authority-Flip Response Along the Confidence Axis</div>
 <div class="paper-authors">Vincent Ohprecio &middot; May 2026</div>
 
 <a class="download-btn" href="/assets/papers/iatrogenic_paper_fixed.pdf">Download PDF</a>
